@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="pagi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabDoze: Parkir &amp; Pengaturan</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M12.9 4.5A6.2 6.2 0 1 0 15.1 13.7A5 5 0 0 1 12.9 4.5Z" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-name">TabDoze</h1>
+          <div id="topbar-theme" class="topbar-theme">Tema Pagi</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Bagian pengaturan TabDoze">
+        <button id="tab-archive" type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-archive" tabindex="0" data-tab="archive">
+          Arsip Parkir
+        </button>
+        <button id="tab-rules" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-rules" tabindex="-1" data-tab="rules">
+          Aturan Tidur
+        </button>
+        <button id="tab-data" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-data" tabindex="-1" data-tab="data">
+          Whitelist &amp; Data
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div id="loading-box" class="state-card">Memuat pengaturan dan arsip lokal...</div>
+    <div id="error-box" class="state-card state-error" role="alert" hidden></div>
+
+    <!-- Tab 1: Arsip Parkir -->
+    <section id="panel-archive" class="tab-panel" role="tabpanel" aria-labelledby="tab-archive" hidden>
+      <div class="archive-toolbar">
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only">Cari tab terparkir</label>
+          <input id="search-input" type="search" class="text-input" placeholder="Cari judul atau URL tab terparkir..." />
+          <button id="btn-clear-search" type="button" class="btn-secondary" hidden>Bersihkan</button>
+        </div>
+        <label class="checkbox-row">
+          <input id="chk-remove-on-open" type="checkbox" />
+          <span>Hapus dari arsip setelah dibuka satuan</span>
+        </label>
+      </div>
+      <div id="sessions-list" class="sessions-list"></div>
+    </section>
+
+    <!-- Tab 2: Aturan Tidur -->
+    <section id="panel-rules" class="tab-panel" role="tabpanel" aria-labelledby="tab-rules" hidden>
+      <div class="panel-card">
+        <div class="setting-row">
+          <div class="setting-copy">
+            <h2 class="setting-title">Auto-Sleep otomatis</h2>
+            <p class="setting-desc">Menidurkan tab idle memakai chrome.tabs.discard agar tetap terlihat di tab bar.</p>
+          </div>
+          <button id="btn-toggle-autosleep" type="button" class="switch" role="switch" aria-checked="true" aria-label="Aktifkan Auto-Sleep">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="setting-block">
+          <div class="setting-title">Durasi idle sebelum ditidurkan</div>
+          <div id="idle-options" class="chip-group" role="group" aria-label="Durasi idle"></div>
+        </div>
+
+        <div class="setting-block checkboxes">
+          <label class="checkbox-row">
+            <input id="chk-pinned" type="checkbox" />
+            <span>Lindungi tab yang di-pin</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="chk-audio" type="checkbox" />
+            <span>Lindungi tab yang sedang memutar audio</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="chk-inactive-win" type="checkbox" />
+            <span>Jangan tidurkan tab di jendela non-aktif</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="chk-badge" type="checkbox" />
+            <span>Tampilkan jumlah tab aktif di ikon toolbar</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="setting-block">
+          <div class="setting-copy">
+            <h2 class="setting-title">Jadwal Tema Otomatis</h2>
+            <p class="setting-desc">Latar tetap putih. Hanya ikon dan tombol yang otomatis berubah mengikuti jam lokal perangkat (tidak dapat diubah manual).</p>
+          </div>
+          <div id="theme-schedule" class="theme-grid" aria-label="Jadwal tema berdasarkan jam"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Whitelist & Data -->
+    <section id="panel-data" class="tab-panel" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <div class="panel-card">
+        <div class="setting-block">
+          <div class="setting-copy">
+            <h2 class="setting-title">Whitelist Domain</h2>
+            <p class="setting-desc">Domain di daftar ini tidak akan ditidurkan. Mendukung domain persis (<code>github.com</code>) atau wildcard subdomain (<code>*.google.com</code>).</p>
+          </div>
+          <form id="whitelist-form" class="inline-form">
+            <label for="whitelist-input" class="sr-only">Domain whitelist</label>
+            <input id="whitelist-input" type="text" class="text-input" placeholder="contoh: *.google.com atau figma.com" />
+            <button type="submit" class="btn-primary">Tambah</button>
+          </form>
+          <div id="whitelist-list" class="whitelist-list"></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="setting-block">
+          <div class="setting-copy">
+            <h2 class="setting-title">Cadangan Arsip Lokal</h2>
+            <p class="setting-desc">Seluruh data tersimpan 100% lokal di perangkat Anda. Ekspor berkala untuk cadangan manual.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-export-json" type="button" class="btn-secondary">Ekspor .json</button>
+            <button id="btn-export-md" type="button" class="btn-secondary">Ekspor .md</button>
+            <button id="btn-import-json" type="button" class="btn-secondary">Impor .json</button>
+            <input id="import-file" type="file" accept=".json,application/json" hidden />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

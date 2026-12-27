@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="pagi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabDoze</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+    <header class="popup-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M12.9 4.5A6.2 6.2 0 1 0 15.1 13.7A5 5 0 0 1 12.9 4.5Z" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-name">TabDoze</h1>
+          <div id="theme-caption" class="theme-caption">Tema Pagi</div>
+        </div>
+      </div>
+      <button id="btn-autosleep" type="button" class="pill-toggle" aria-pressed="true">Auto · 30m</button>
+    </header>
+
+    <div id="state-loading" class="state-box">Memuat status tab...</div>
+    <div id="state-error" class="state-box state-error" role="alert" hidden></div>
+
+    <section id="popup-content" class="popup-body" hidden>
+      <section class="status-card" aria-label="Ringkasan status jendela aktif">
+        <div class="status-top">
+          <div class="status-main">
+            <span id="stat-active" class="stat-hero tabular">0</span>
+            <span class="legend-item"><span class="legend-dot dot-active" aria-hidden="true"></span>tab aktif</span>
+          </div>
+          <div class="status-side tabular">
+            <span class="legend-item"><span class="legend-dot dot-sleep" aria-hidden="true"></span><span id="stat-sleeping">0</span> tidur</span>
+          </div>
+        </div>
+        <div class="proportion-bar" role="img" id="proportion-bar" aria-label="Proporsi tab aktif dan tertidur di jendela ini">
+          <div id="bar-active" class="bar-seg bar-active"></div>
+          <div id="bar-sleep" class="bar-seg bar-sleep"></div>
+        </div>
+        <div class="status-meta tabular">
+          <span id="stat-protected">0 terlindungi</span>
+          <span id="stat-sleepable">0 siap ditidurkan</span>
+        </div>
+      </section>
+
+      <section class="actions" aria-label="Aksi cepat">
+        <button id="btn-sleep-others" type="button" class="btn-primary">Sleep Tab Lain</button>
+        <div class="action-grid">
+          <button id="btn-park-others" type="button" class="btn-secondary">Parkir Tab Lain</button>
+          <button id="btn-park-sleeping" type="button" class="btn-secondary">Parkir Tidur</button>
+        </div>
+        <button id="btn-park-current" type="button" class="btn-text">Parkir tab ini</button>
+      </section>
+
+      <section class="site-guard" aria-label="Proteksi situs aktif">
+        <div class="site-info">
+          <div id="site-initial" class="site-initial" aria-hidden="true">-</div>
+          <div class="site-text">
+            <div id="site-domain" class="site-domain">-</div>
+            <div id="site-hint" class="site-hint">Jangan tidurkan situs ini</div>
+          </div>
+        </div>
+        <button id="btn-whitelist-toggle" type="button" class="switch" role="switch" aria-checked="false" aria-label="Lindungi situs aktif">
+          <span class="switch-thumb"></span>
+        </button>
+      </section>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite">Data 100% lokal di perangkat Anda.</div>
+
+      <button id="btn-open-options" type="button" class="footer-link">
+        <span id="footer-sessions" class="tabular">0 sesi · 0 tab diparkir</span>
+        <span class="footer-cta">Kelola</span>
+      </button>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
